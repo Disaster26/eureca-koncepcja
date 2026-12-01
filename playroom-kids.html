@@ -13,7 +13,7 @@
 @font-face{font-family:Marcellus;font-weight:400;font-display:swap;src:url(fonts/marcellus-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:Outfit;font-weight:300 700;font-display:swap;src:url(fonts/outfit-rdzen.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0,U+00A9,U+00AB,U+00B0,U+00B7,U+00BB,U+00D3,U+00F3,U+2013-2014,U+2018-2019,U+201C-201E,U+2022,U+2026,U+2192}
 @font-face{font-family:Outfit;font-weight:300 700;font-display:swap;src:url(fonts/outfit-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
-:root{--g:#0E2E57;--gd:#0A2142;--b:#3B9AD2;--bt:#1C6CA6;--sky:#89C3E9;--zl:#D8A647;--ink:#13213A;--mu:#4A5872;--sz:#F3F6FA;--li:#DCE4EF;--w:1240px}
+:root{--hh:118px;--g:#0E2E57;--gd:#0A2142;--b:#3B9AD2;--bt:#1C6CA6;--sky:#89C3E9;--zl:#D8A647;--ink:#13213A;--mu:#4A5872;--sz:#F3F6FA;--li:#DCE4EF;--w:1240px}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 Outfit,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
@@ -51,7 +51,25 @@ p{margin:0 0 1em}
 .burger span,.burger span::before,.burger span::after{display:block;width:22px;height:2px;background:var(--g);border-radius:2px;position:relative;transition:transform .2s}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0}.burger span::before{top:-7px}.burger span::after{top:7px}
 .top.otw .burger span{background:transparent}.top.otw .burger span::before{transform:translateY(7px) rotate(45deg)}.top.otw .burger span::after{transform:translateY(-7px) rotate(-45deg)}
-@media(max-width:1540px){.top .tel span{display:none}.menu a{padding:10px 8px;font-size:15px}}
+.menu .dod,.menu .m-soc{display:none}
+/* gorny pasek */
+.pasek{background:var(--gd);color:#D3DEEE;font-size:14.5px}
+.pasek .w{display:flex;align-items:center;gap:22px;height:40px}
+.pasek a{color:#D3DEEE;text-decoration:none;display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.pasek a:hover{color:#fff}
+.pasek svg{width:17px;height:17px}
+.pasek .p-tel{font-weight:600;color:#fff}
+.p-linki{margin-left:auto;display:flex;gap:4px}
+.p-linki a{padding:4px 10px;border-radius:6px}
+.p-linki a[aria-current=page]{color:#fff;background:rgba(255,255,255,.1)}
+.soc{display:inline-flex;gap:6px}
+.soc a{width:32px;height:32px;justify-content:center;border-radius:50%;border:1px solid rgba(211,222,238,.35)}
+.soc a:hover{border-color:#fff}
+.soc svg{width:17px;height:17px}
+.pasek .soc{order:5;padding-left:14px;border-left:1px solid rgba(211,222,238,.25)}
+@media(max-width:1240px){.p-linki{display:none}.pasek .soc{margin-left:auto;border:0}}
+@media(max-width:720px){.pasek .p2,.pasek .p-mail{display:none}}
+@media(max-width:1400px) and (min-width:1241px){.menu a{padding:10px 9px;font-size:15px}}
 @media(max-width:1240px){
  .burger{display:inline-flex}.top .tel{margin-left:auto}.top .tel span{display:inline}
  .menu{display:none;position:fixed;left:0;right:0;top:80px;bottom:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px 20px 32px;gap:0;overflow:auto}
@@ -59,9 +77,11 @@ p{margin:0 0 1em}
  .menu a{font-size:19px;padding:15px 4px;border-bottom:1px solid var(--li);border-radius:0}
  .menu a[aria-current=page]::after{left:auto;right:6px;top:50%;bottom:auto;margin:-6px 0 0;width:13px;height:13px}
  .menu .btn{display:flex;color:#fff;margin-top:20px;border-bottom:0;font-size:17px;border-radius:10px;padding:0 20px}
+ .menu .dod{display:block;font-size:17px;color:var(--mu)}
+ .menu .m-soc{display:flex;gap:10px;margin-top:18px}.menu .m-soc a{width:46px;height:46px;border:1px solid var(--li);border-radius:50%;display:grid;place-items:center;padding:0;color:var(--g)}.menu .m-soc svg{width:20px;height:20px}
  .top>.w>.btn{display:none}
 }
-@media(max-width:560px){.top .w{height:68px;gap:10px}.logo .znak{width:50px}.logo b{font-size:21px}.logo small{font-size:8px;letter-spacing:.3em}.top .tel span{display:none}.top .tel{width:44px;height:44px;justify-content:center;border-radius:10px;background:var(--sz)}.menu{top:68px}html{scroll-padding-top:76px}}
+@media(max-width:560px){.top .w{height:68px;gap:10px}.logo .znak{width:50px}.logo b{font-size:21px}.logo small{font-size:8px;letter-spacing:.3em}.menu{top:68px}html{scroll-padding-top:76px}:root{--hh:106px}.pasek .w{height:38px}}
 /* pierwszy ekran */
 .hero{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr);min-height:min(calc(100svh - 80px),860px);background:#fff}
 .hero-t{display:flex;flex-direction:column;justify-content:center;padding:56px 56px 64px max(20px,calc((100vw - var(--w))/2 + 20px))}
@@ -81,17 +101,24 @@ p{margin:0 0 1em}
 .luk{position:absolute;top:0;bottom:0;left:-1px;width:min(24%,190px);height:100%;pointer-events:none}
 .luk-d{display:none}
 .hero-f .gw{position:absolute;width:26px;height:26px;left:calc(min(24%,190px)*.17 - 13px);top:calc(53% - 13px)}
+/* telefon: zdjecie na caly pierwszy ekran, tekst na dole na gradiencie */
 @media(max-width:900px){
- .hero{grid-template-columns:1fr;min-height:0}
- .hero-f{order:-1;height:clamp(220px,37svh,440px)}
- .hero-f img{object-position:42% 28%}
- .luk{display:none}.luk-d{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:56px}
- .hero-f .gw{left:calc(50% - 12px);top:auto;bottom:16px;width:24px;height:24px}
- .hero-t{padding:14px 20px 44px}
- .hero .lead{font-size:17px}
- .hero .gdzie{margin-bottom:12px;font-size:14.5px}
- .hero h1{font-size:clamp(29px,7.4vw,44px)}
- .hero .lead{margin-bottom:24px}
+ .hero,.hero.pod-h{display:flex;flex-direction:column;justify-content:flex-end;min-height:calc(100svh - var(--hh));background:var(--gd);isolation:isolate;overflow:hidden}
+ .hero-f{position:absolute;inset:0;z-index:-1;background:var(--gd)}
+ .hero-f img{object-position:var(--pm,50% 30%)}
+ .hero-f::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,26,52,.12) 0%,rgba(8,26,52,0) 22%)}
+ .luk,.hero-f .gw{display:none}
+ .luk-d{display:block;position:absolute;left:0;right:0;bottom:-1px;width:100%;height:26px;z-index:2}
+ .hero-t{position:relative;padding:130px 20px 46px;color:#fff;background:linear-gradient(180deg,rgba(8,26,52,0) 0,rgba(8,26,52,.55) 60px,rgba(8,26,52,.86) 125px,#081A34 calc(100% - 60px))}
+ .hero h1{color:#fff;font-size:clamp(27px,7.3vw,40px);max-width:none}
+ .hero .lead{color:#E3ECF7;font-size:16.5px;line-height:1.55;margin-bottom:26px}
+ .hero .gdzie{color:#CFDCEE;font-size:14px;margin-bottom:10px}
+ .hero .okr{margin-bottom:10px;font-size:13.5px}.hero .okr,.hero .okr a{color:#CFDCEE}
+ .hero .marka,.hero .pod{display:none}
+ .hero .akcje{flex-wrap:nowrap;gap:12px}
+ .hero .btn{flex:1;background:#fff;color:var(--g);border-color:#fff;padding:0 16px;font-size:15.5px}
+ .hero .zadzwon span{display:none}
+ .hero .zadzwon i{width:50px;height:50px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.4);color:#fff}
 }
 /* sekcje */
 .sek{padding:clamp(64px,8vw,112px) 0}
@@ -115,7 +142,7 @@ p{margin:0 0 1em}
 .wiecej:hover{text-decoration:underline}
 .filar .wiecej{margin-top:auto}
 .wiecej .st{width:17px;height:17px;flex:none;transition:transform .2s}.filar:hover .wiecej .st{transform:translateX(3px)}
-@media(max-width:1180px){.filary{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:thin}.filar{flex:0 0 min(300px,78vw);scroll-snap-align:start}}
+@media(max-width:1180px){.filary{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;gap:16px;margin:0 -20px;padding:4px 20px 18px;scrollbar-width:thin}.filar{flex:0 0 min(300px,78vw);scroll-snap-align:start}}
 /* o nas */
 .dwa{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,88px);align-items:center}
 .dwa.odw>figure{order:2}
@@ -282,6 +309,65 @@ p{margin:0 0 1em}
 .uwaga{background:var(--sz);border-radius:14px;padding:18px 20px;color:var(--g);font-size:16px;margin:28px 0 0}
 @media(max-width:960px){.wpisy{grid-template-columns:1fr 1fr}}
 @media(max-width:620px){.wpisy{grid-template-columns:1fr}.fot{grid-template-columns:1fr 1fr}}
+/* plan i zapisy */
+.kafle{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.kafel{position:relative;display:flex;flex-direction:column;gap:6px;padding:28px 26px 24px;border-radius:16px;background:#fff;border:1px solid var(--li);text-decoration:none;color:var(--ink);transition:transform .25s,border-color .25s}
+.kafel:hover{transform:translateY(-3px);border-color:var(--b)}
+.kafel .nr{font:400 44px/1 Marcellus,serif;color:var(--b);margin-bottom:8px}
+.kafel h3{margin:0 0 4px}.kafel p{color:var(--mu);font-size:16px;margin:0 0 14px}
+.kafel .wiecej{margin-top:auto}
+@media(max-width:900px){.kafele,.kafle{grid-template-columns:1fr}}
+/* opinie */
+.op-pas .op{flex:none;width:min(360px,82vw);scroll-snap-align:start;background:#fff;border:1px solid var(--li);border-radius:16px;padding:26px 24px 22px;display:flex;flex-direction:column;gap:12px;margin:0}
+.gwiazdki{display:flex;gap:3px}.gwiazdki svg{width:20px;height:20px}
+.op blockquote{margin:0;font-size:16.5px;line-height:1.6;color:var(--ink)}
+.op figcaption{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mu);font-size:14.5px;border-top:1px solid var(--li);padding-top:12px}
+.op figcaption b{color:var(--g);font-weight:600}
+.op-pas{align-items:stretch}
+.pas{scroll-padding-inline:max(20px,calc((100vw - var(--w))/2 + 20px))}
+/* kalendarz */
+.filtr{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 28px}
+.filtr button{font:500 15px/1 Outfit,sans-serif;padding:11px 16px;border-radius:999px;border:1px solid #C3CFDF;background:#fff;color:var(--g);cursor:pointer;min-height:44px}
+.filtr button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.tydzien{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.dzien{min-width:0}
+.dzien h3{font:600 15px/1.2 Outfit,sans-serif;color:var(--g);margin:0 0 10px;padding-bottom:10px;border-bottom:2px solid var(--b)}
+.dzien[hidden],.zaj[hidden]{display:none}
+.zaj{background:#fff;border:1px solid var(--li);border-left:4px solid var(--kf,var(--b));border-radius:12px;padding:14px 14px 12px;margin-bottom:12px;display:flex;flex-direction:column;gap:4px}
+.zaj .g{font-weight:700;color:var(--g);font-size:15px}
+.zaj b{font:400 18px/1.25 Marcellus,serif;color:var(--g)}
+.zaj .k{font-size:14px;color:var(--mu);line-height:1.4}
+.miejsca{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;font-size:14px;color:var(--ink);margin:6px 0 8px}
+.miejsca i{display:flex;flex-wrap:wrap;gap:3px;max-width:100%}.miejsca i span{flex:none;width:9px;height:9px;padding:0;border-radius:50%;background:#C9D6E6}.miejsca i span.w{background:var(--zl)}
+.miejsca.brak{color:#8A2E2E}
+.zaj .btn{min-height:40px;padding:0 12px;font-size:14.5px;border-radius:8px}
+.zaj .btn.jasny{border-color:#C3CFDF}
+@media(max-width:1180px){.tydzien{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.tydzien{grid-template-columns:minmax(0,1fr)}}
+.dni{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.dni li{display:flex;gap:16px;align-items:center;background:#fff;border:1px solid var(--li);border-radius:12px;padding:12px 16px}
+.dni time{flex:none;width:64px;text-align:center;font:400 26px/1 Marcellus,serif;color:var(--g)}
+.dni time small{display:block;font:600 12px/1.4 Outfit,sans-serif;color:var(--mu);text-transform:none}
+.dni b{display:block;color:var(--g)}.dni span{color:var(--mu);font-size:15px}
+.legenda{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;color:var(--mu);margin-top:6px}
+.legenda span{display:inline-flex;align-items:center;gap:6px}.legenda i{width:12px;height:12px;border-radius:3px;background:var(--kf)}
+/* cennik */
+.cennik{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));align-items:start}
+.cen{background:#fff;border:1px solid var(--li);border-top:4px solid var(--kf,var(--b));border-radius:16px;padding:clamp(20px,3vw,32px)}
+.cen h2{font-size:clamp(25px,2.4vw,32px);margin-bottom:6px}
+.cen>p{color:var(--mu);margin:0 0 14px}
+.cen table{width:100%;border-collapse:collapse;font-size:16.5px}
+.cen td{padding:13px 0;border-bottom:1px solid var(--li);vertical-align:top}
+.cen tr:last-child td{border-bottom:0}
+.cen td:first-child b{display:block;color:var(--ink);font-weight:600}.cen td:first-child span{color:var(--mu);font-size:14.5px}
+.cen td.c{text-align:right;white-space:nowrap;padding-left:16px;color:var(--g);font-weight:600}
+.cen td.c.u{color:#7A5A12;font-weight:500;font-size:14.5px}
+@media(max-width:560px){.cen td.c{white-space:normal;width:38%}}
+.wybrana{margin:0;padding:12px 14px;border-radius:10px;background:#EAF3FB;color:var(--g);font-size:15.5px}
+.wybrana[hidden]{display:none}
+.s-soc{margin-top:16px}.s-soc a{color:var(--g)!important;border-color:#C3CFDF!important;display:inline-grid;place-items:center}
+@media(max-width:900px){.hero.pod-h{min-height:calc(100svh - var(--hh))}}
+.pp h2{font-size:clamp(23px,2.2vw,30px);margin-top:1.4em}.pp p,.pp li{color:var(--mu)}
 .wylinka-badge{display:inline-flex;align-items:center;gap:.4em;color:inherit;text-decoration:none;font-size:.875em;line-height:1;opacity:.85}
 .wylinka-badge:hover,.wylinka-badge:focus-visible{opacity:1}
 .wylinka-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:2px}
@@ -294,15 +380,21 @@ p{margin:0 0 1em}
 @media (prefers-reduced-motion:reduce){.wylinka-badge .wy-old,.wylinka-badge .wy-pod{transition:none}.wylinka-badge:hover .wy-old,.wylinka-badge:focus-visible .wy-old{transform:none;opacity:.45}.wylinka-badge:hover .wy-pod,.wylinka-badge:focus-visible .wy-pod{opacity:0}}</style>
 </head><body>
 <a class="skip" href="#tresc">Przejdź do treści</a>
+<div class="pasek"><div class="w">
+<a class="p-tel" href="tel:+48572100930"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>572 100 930</span></a>
+<a class="p-tel p2" href="tel:+48609608648">609 608 648</a>
+<a class="p-mail" href="mailto:biuro@eureca.org.pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" d="M3.5 6.5h17v11h-17z"/><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" d="m4 7 8 6 8-6"/></svg><span>biuro@eureca.org.pl</span></a>
+<span class="soc"><a href="https://www.facebook.com/share/1CSMiEQB6r/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Facebooku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></svg></a><a href="https://www.instagram.com/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Instagramie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></span>
+<nav class="p-linki" aria-label="Na skróty"><a href="kalendarz.html">Kalendarz</a><a href="cennik.html">Cennik</a><a href="aktualnosci.html">Aktualności</a><a href="kontakt.html">Kontakt</a></nav>
+</div></div>
 <header class="top" id="top"><div class="w">
 <a class="logo" href="index.html" aria-label="EURECA Educentrum - strona główna"><svg class="znak" viewBox="0 0 200 72" aria-hidden="true" focusable="false"><defs><linearGradient id="pg9" x1="0" x2="1"><stop offset="0" stop-color="#3B9AD2"/><stop offset="1" stop-color="#BFE0F5"/></linearGradient></defs><g id="sk9"><path fill="#0E2E57" d="M6 4C36 18 70 18 86 29c9 7 11 19 9 29-3-10-9-17-20-21C56 31 28 25 6 4Z"/><path fill="url(#pg9)" d="M18 18c18 9 44 11 64 18-15 3-40 1-64-18Z"/><path fill="url(#pg9)" d="M29 31c16 7 36 9 55 10-14 5-35 4-55-10Z"/><path fill="url(#pg9)" d="M41 43c13 5 28 6 44 6-12 6-29 5-44-6Z"/></g><use href="#sk9" transform="translate(200 0) scale(-1 1)"/><path fill="#D8A647" d="M100 36l3.1 9.3h9.8l-7.9 5.8 3 9.4-8-5.8-8 5.8 3-9.4-7.9-5.8h9.8z"/></svg><span><b>EURECA</b><small>EDUCENTRUM</small></span></a>
-<nav class="menu" id="menu" aria-label="Menu główne"><a href="akademia-jezykowa.html">Akademia Językowa</a><a href="edulab.html">EduLab</a><a href="playroom-kids.html" aria-current="page">Playroom Kids</a><a href="gabinet-wsparcia.html">Gabinet Wsparcia</a><a href="fundacja-progress.html">Fundacja Progress</a><a href="aktualnosci.html">Aktualności</a><a href="kontakt.html">Kontakt</a><a class="btn" href="kontakt.html#formularz">Dobierz zajęcia</a></nav>
-<a class="tel" href="tel:+48572100930" aria-label="Zadzwoń 572 100 930"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z"/></svg><span>572 100 930</span></a>
-<a class="btn" href="kontakt.html#formularz">Dobierz zajęcia</a>
+<nav class="menu" id="menu" aria-label="Menu główne"><a href="akademia-jezykowa.html">Akademia Językowa</a><a href="edulab.html">EduLab</a><a href="playroom-kids.html" aria-current="page">Playroom Kids</a><a href="gabinet-wsparcia.html">Gabinet Wsparcia</a><a href="fundacja-progress.html">Fundacja Progress</a><a class="dod" href="kalendarz.html">Kalendarz</a><a class="dod" href="cennik.html">Cennik</a><a class="dod" href="aktualnosci.html">Aktualności</a><a class="dod" href="kontakt.html">Kontakt</a><a class="btn" href="kontakt.html#formularz">Zapisz dziecko</a><span class="soc m-soc"><a href="https://www.facebook.com/share/1CSMiEQB6r/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Facebooku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></svg></a><a href="https://www.instagram.com/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Instagramie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></span></nav>
+<a class="btn" href="kontakt.html#formularz">Zapisz dziecko</a>
 <button class="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Otwórz menu"><span></span></button>
 </div></header>
 <main id="tresc">
-<section class="hero pod-h">
+<section class="hero pod-h" style="--pm:50% 30%">
 <div class="hero-t"><ol class="okr"><li><a href="index.html">Strona główna</a></li><li aria-current="page">Playroom Kids</li></ol>
 <h1>Playroom Kids - zajęcia rozwojowe i ruchowe dla dzieci</h1>
 <p class="lead">Rozwój holistyczny dziecka: Akademia Talentów, logorytmika, zajęcia rozwojowe i ruchowe. Nauka przez doświadczenia, odkrywanie i zabawę.</p>
@@ -334,14 +426,14 @@ p{margin:0 0 1em}
 <div><a class="logo" href="index.html" aria-label="EURECA Educentrum"><svg class="znak" viewBox="0 0 200 72" aria-hidden="true" focusable="false"><defs><linearGradient id="pg10" x1="0" x2="1"><stop offset="0" stop-color="#3B9AD2"/><stop offset="1" stop-color="#BFE0F5"/></linearGradient></defs><g id="sk10"><path fill="#0E2E57" d="M6 4C36 18 70 18 86 29c9 7 11 19 9 29-3-10-9-17-20-21C56 31 28 25 6 4Z"/><path fill="url(#pg10)" d="M18 18c18 9 44 11 64 18-15 3-40 1-64-18Z"/><path fill="url(#pg10)" d="M29 31c16 7 36 9 55 10-14 5-35 4-55-10Z"/><path fill="url(#pg10)" d="M41 43c13 5 28 6 44 6-12 6-29 5-44-6Z"/></g><use href="#sk10" transform="translate(200 0) scale(-1 1)"/><path fill="#D8A647" d="M100 36l3.1 9.3h9.8l-7.9 5.8 3 9.4-8-5.8-8 5.8 3-9.4-7.9-5.8h9.8z"/></svg><span><b>EURECA</b><small>EDUCENTRUM</small></span></a>
 <p class="haslo">Rozwijamy skrzydła</p><p>Centrum Edukacji, Rozwoju i Terapii w Słubicach. Jedno miejsce - wiele możliwości.</p></div>
 <div><h3>Pięć filarów</h3><ul><li><a href="akademia-jezykowa.html">Akademia Językowa</a></li><li><a href="edulab.html">EduLab</a></li><li><a href="playroom-kids.html">Playroom Kids</a></li><li><a href="gabinet-wsparcia.html">Gabinet Wsparcia</a></li><li><a href="fundacja-progress.html">Fundacja Progress</a></li></ul></div>
-<div><h3>Kontakt</h3><ul><li><a href="tel:+48572100930">572 100 930</a></li><li><a href="tel:+48609608648">609 608 648</a></li><li><a href="mailto:biuro@eureca.org.pl">biuro@eureca.org.pl</a></li><li><a href="mailto:kontakt@akademiaeureca.pl">kontakt@akademiaeureca.pl</a></li></ul></div>
-<div><h3>Adres</h3><ul><li>ul. Kilińskiego 9Ł</li><li>ul. 1 Maja 6/10</li><li>69-100 Słubice</li><li><a href="kontakt.html">Jak do nas trafić</a></li></ul></div>
+<div><h3>Kontakt</h3><ul><li><a href="tel:+48572100930">572 100 930</a></li><li><a href="tel:+48609608648">609 608 648</a></li><li><a href="mailto:biuro@eureca.org.pl">biuro@eureca.org.pl</a></li><li><a href="mailto:kontakt@akademiaeureca.pl">kontakt@akademiaeureca.pl</a></li></ul><span class="soc s-soc"><a href="https://www.facebook.com/share/1CSMiEQB6r/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Facebooku"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" d="M14.5 21v-7.5h2.6l.4-3h-3V8.7c0-.9.3-1.5 1.6-1.5h1.5V4.5a20 20 0 0 0-2.3-.1c-2.3 0-3.8 1.4-3.8 3.9v2.2H9v3h2.5V21"/></svg></a><a href="https://www.instagram.com/" rel="noopener" target="_blank" aria-label="EURECA Educentrum na Instagramie"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></svg></a></span></div>
+<div><h3>Adres</h3><ul><li>ul. Kilińskiego 9Ł</li><li>ul. 1 Maja 6/10</li><li>69-100 Słubice</li><li><a href="kontakt.html">Jak do nas trafić</a></li><li><a href="kalendarz.html">Kalendarz zajęć</a></li><li><a href="cennik.html">Cennik</a></li><li><a href="aktualnosci.html">Aktualności</a></li></ul></div>
 </div>
-<div class="dol"><span>© 2026 EURECA Educentrum · <a href="kontakt.html">Polityka prywatności</a></span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=akademiaeureca.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
+<div class="dol"><span>© 2026 EURECA Educentrum · <a href="polityka-prywatnosci.html">Polityka prywatności</a></span><a class="wylinka-badge" href="https://wylinka.pl/?utm_source=akademiaeureca.pl&amp;utm_medium=stopka&amp;utm_campaign=wykonanie" rel="noopener" title="Strona wykonana przez Wylinka"><svg viewBox="0 0 64 64" aria-hidden="true" focusable="false" fill="currentColor"><path d="M9.8 22.8l-1.2-7.9 2.2-3.7 15.5 4.6-.5 1.5-7.2 5.5 4.7 15.6 5-15.6 7 0 4.1 12.7-4.2-.9-2.6 1.8-.8-2.2-5.3 15.6-4.3 0 .4 .2-2.1 2.8-1.3-1.1 1.1-1.4-3.1 .2-.1-1.7 2.2-.1-5.7-16.5-4.8 .6-.8 3.1 0 .5-.3 .5 .8 2.2-1.6 .5-.4-1.3-.8 1.6-1.5-.8 .8-1.6-1.4 .6-.6-1.6 2.3-.8 .2-.4 1.3-4.8 5.9-.8-2.4-6.9zM15.2 13.7l-.1-.4-.4 .8-.1 .8 .1 1 .1 .4 .3 .7 .3-.9 .1-.7 0-.8z"/><path class="wy-pod" d="M37.1 49.8l-4.5-13.3 2.6-1.8 4.2 .9 .9 2.8 3-9.7 0-.5 .1-.8 3.2-8.4 .5-1 .6-1 .9-1.1 1.3-1 1.1-.7 1.4-.5 1.4-.3 .7 0 .9 0 1.2 .3 1.4 .6 .8 .5 .7 .7 .6 .7 .5 .9 .3 .9 .1 .9 0 .8-.2 .9-.5 .9-.5 .6-.7 .5-.7 .3-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.6-.1-.6-.3-.7-.4-.5-.4-.4-.5-.3-.6-.3-.7 0-.7 .1-.6 .1-.5 .4-.5 .5-.3 .5-.2 .7-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1-2.1-2.8 .4-.2z"/><path class="wy-old" d="M40.8 50l.4-.2-4.1 0-4.2-12.5 2.5-1.7 4.3 .9 .6 1.9 .6-1.6 0-.3 2.4-7.8 0-.5 .1-.8 3.2-8.4 .4-.8 .6-.9 .9-1.2 .9-.9 1.3-.8 1.4-.6 1.2-.3 1.4-.1 1.3 .1 .6 .2 .8 .3 1.1 .6 .9 .7 .7 .9 .5 .9 .3 .9 .1 1.1-.1 .9-.3 .9-.4 .7-.6 .7-.6 .4-.6 .2-.1-.1 0-.1 .5-.5 .3-.7 .2-.5 0-.5-.1-.6-.2-.6-.3-.5-.4-.5-.5-.3-.6-.3-.7-.1-.6 0-.6 .1-.6 .3-.6 .5-.3 .4-.2 .5-.1 .5-.1 1.5-1.4 5.1-.8 3.3-.3 .7-.5 .7-6 17.5 1.9 .1-.1 1.7-3.1-.2 1.1 1.4-1.3 1.1zM49.6 17.1l.6 1.7-1.5 1.9 .4 .4 1.8-2.1-.7-2.1zM48.1 28.3l.5 1.8-1.7 1.8 .4 .4 1.9-2-.6-2.2zM37.9 41.7l1.7-1.5-.4-.4-1.7 1.4zM42.6 38.7l-1.5 2.8 1.1 2-1.3 2.6 .5 .2 1.5-2.8-1.1-2 1.4-2.5z"/></svg><span>wykonanie: <b>Wylinka</b></span></a></div>
 </div></footer>
 <script>
 (function(){var t=document.getElementById('top'),b=t.querySelector('.burger');
-b.addEventListener('click',function(){var o=t.classList.toggle('otw');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');document.body.style.overflow=o?'hidden':''});
+var mn=document.getElementById('menu');b.addEventListener('click',function(){var o=t.classList.toggle('otw');mn.style.top=t.getBoundingClientRect().bottom+'px';b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Zamknij menu':'Otwórz menu');document.body.style.overflow=o?'hidden':''});
 var f=function(){t.classList.toggle('cien',scrollY>8)};addEventListener('scroll',f,{passive:true});f();
 document.querySelectorAll('.pas').forEach(function(p){var d=0,x=0,s=0,m=0;
 p.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse')return;d=1;m=0;x=e.clientX;s=p.scrollLeft;p.classList.add('ciag')});
@@ -352,6 +444,9 @@ var w=p.parentNode.querySelector('.strz');if(w){w.querySelector('.wst').onclick=
 document.querySelectorAll('[data-mapa]').forEach(function(btn){btn.addEventListener('click',function(){var m=btn.closest('.mapa');m.innerHTML='<iframe src="'+btn.getAttribute('data-mapa')+'" title="Mapa dojazdu - EURECA Educentrum, Słubice" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>'})});
 document.querySelectorAll('.film button').forEach(function(b){b.addEventListener('click',function(){var f=b.closest('.film'),v=document.createElement('video');v.src=f.getAttribute('data-src');v.controls=true;v.autoplay=true;v.playsInline=true;f.innerHTML='';f.appendChild(v);v.play&&v.play().catch(function(){})})});
 var lb=document.querySelector('.lb');if(lb){var li=lb.querySelector('img');document.querySelectorAll('.fot a').forEach(function(a){a.addEventListener('click',function(e){if(!lb.showModal)return;e.preventDefault();li.src=a.href;li.alt=a.querySelector('img').alt;lb.showModal()})});lb.querySelector('button').onclick=function(){lb.close()};lb.addEventListener('click',function(e){if(e.target===lb)lb.close()})}
+var q=new URLSearchParams(location.search),gr=q.get('grupa'),sg=document.querySelector('select[name=grupa]');
+if(gr&&sg){var ok=0;for(var k=0;k<sg.options.length;k++){if(sg.options[k].value===gr){sg.selectedIndex=k;ok=1}}if(!ok){var op=new Option(gr,gr,true,true);sg.add(op)}var fl=q.get('filar'),sf=document.querySelector('select[name=filar]');if(fl&&sf){for(k=0;k<sf.options.length;k++){if(sf.options[k].text===fl)sf.selectedIndex=k}}var wyb=document.querySelector('.wybrana');if(wyb){wyb.hidden=false;wyb.querySelector('b').textContent=gr}var ff=document.querySelector('.form');if(ff&&innerWidth<900)setTimeout(function(){ff.scrollIntoView({block:'start'})},60)}
+document.querySelectorAll('.filtr button').forEach(function(fb){fb.addEventListener('click',function(){var v=fb.getAttribute('data-f');document.querySelectorAll('.filtr button').forEach(function(x){x.setAttribute('aria-pressed',x===fb)});document.querySelectorAll('.zaj').forEach(function(z){z.hidden=!(v==='wszystkie'||z.getAttribute('data-f')===v)});document.querySelectorAll('.dzien').forEach(function(d){d.hidden=!d.querySelector('.zaj:not([hidden])')})})});
 var fm=document.querySelector('.form');if(fm)fm.addEventListener('submit',function(e){e.preventDefault();var i=fm.querySelector('.info');i.hidden=false;i.focus()});
 })();
 </script>
